@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Little Princess ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-bg: #f6dfe4;
+      --rose-dark: #4a0e17;
+      --wine-red: #3b0811;
+      --gold-soft: #f5e6d3;
+      --accent-pink: #d97a96;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      background-color: var(--pink-bg);
+      color: var(--rose-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= 1. شاشة الظرف ================= */
+    #screen-envelope {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: radial-gradient(circle at top left, #fdeef2, #f5dce2 60%, #edd0d7);
+      position: relative;
+      direction: ltr;
+    }
+
+    .top-emoji { font-size: 2rem; margin-bottom: 10px; animation: pulse 2s infinite; }
+
+    .email-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #46121a;
+      margin-bottom: 24px;
+    }
+
+    .envelope-box {
+      width: min(350px, 90vw);
+      height: 230px;
+      background: linear-gradient(145deg, #f3efef, #dfd9da);
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 18px 35px rgba(74, 14, 23, 0.18);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.35s ease;
+      border-top: 6px solid #e6a8b8;
+      border-bottom: 6px solid #e6a8b8;
+    }
+
+    .envelope-box:hover { transform: scale(1.03); }
+
+    .envelope-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.65) 50%, transparent 50%),
+                  linear-gradient(225deg, rgba(255,255,255,0.65) 50%, transparent 50%);
+      clip-path: polygon(0 0, 50% 56%, 100% 0);
+      background-color: #eae4e5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e48ca3, #b54b67 75%, #8b2e47);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25), inset 0 2px 5px rgba(255,255,255,0.5);
+      display: flex; align-items: center; justify-content: center;
+      color: #f9d5df;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.5rem;
+      z-index: 2;
+      border: 3px dashed rgba(255,255,255,0.25);
+    }
+
+    .open-cta {
+      margin-top: 26px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .open-cta span:nth-child(1) { display: block; font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; }
+    .open-cta span:nth-child(2) { display: block; font-family: 'Great Vibes', cursive; font-size: 2.4rem; color: #b55d75; line-height: 0.9; }
+    .open-cta span:nth-child(3) { display: block; font-size: 2.1rem; font-weight: 700; letter-spacing: 2px; }
+
+    /* ================= 2. المشهد الرئيسي ================= */
+    #screen-main {
+      background: linear-gradient(180deg, #2d060d 0%, #490b16 55%, #26040a 100%);
+      color: #fff;
+      padding-bottom: 60px;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+    }
+
+    .hero-overlay-text {
+      position: absolute;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      direction: ltr;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.7);
+    }
+
+    .first-player-section {
+      max-width: 440px;
+      margin: 25px auto 45px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      direction: ltr;
+    }
+
+    .love-tiles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: floatLove 2.6s ease-in-out infinite;
+    }
+
+    .tile {
+      width: 34px; height: 34px;
+      background: #fdf6ec;
+      color: #9e2a3b;
+      font-weight: 700;
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+      font-size: 1.05rem;
+    }
+    .tile:nth-child(odd) { transform: rotate(-6deg); }
+    .tile:nth-child(even) { transform: rotate(5deg); }
+
+    @keyframes floatLove {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .mini-cover {
+      width: 92px; height: 92px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+
+    .player-controls-box { flex: 1; }
+    .progress-bar {
+      width: 100%; height: 4px;
+      background: rgba(255,255,255,0.28);
+      border-radius: 4px;
+      margin-bottom: 6px;
+      position: relative;
+    }
+    .progress-fill {
+      width: 35%; height: 100%;
+      background: #fff;
+      border-radius: 4px;
+    }
+    .time-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.72rem; opacity: 0.8; margin-bottom: 10px;
+    }
+    .ctrl-btns {
+      display: flex; align-items: center; justify-content: space-around;
+    }
+    .ctrl-btn {
+      background: none; border: none; color: #fff;
+      font-size: 1.2rem; cursor: pointer;
+    }
+
+    /* بطاقة الرسالة المزهرة */
+    .letter-card {
+      max-width: 430px;
+      margin: 20px auto 35px;
+      background: #f9f1e6;
+      color: #462328;
+      border-radius: 18px;
+      padding: 32px 24px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+      border: 8px double #dfb3be;
+      text-align: center;
+      position: relative;
+    }
+
+    .letter-header {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      color: #5c2a32;
+      direction: ltr;
+    }
+
+    .letter-body {
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: #3d1d22;
+      white-space: pre-line;
+    }
+
+    .next-menu-btn {
+      display: block;
+      margin: 0 auto;
+      background: #f6dfe4;
+      color: #4a0e17;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+
+    /* ================= 3. شاشة الإيقونات الخمس ================= */
+    #screen-menu {
+      min-height: 100vh;
+      background: var(--pink-bg);
+      padding: 35px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 18px;
+      max-width: 380px;
+      width: 100%;
+      margin: 15px 0 30px;
+      direction: ltr;
+    }
+
+    .menu-item {
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .menu-item:hover { transform: scale(1.07); }
+    .menu-item.full-row { grid-column: span 2; }
+
+    .icon-badge {
+      font-size: 3.4rem;
+      filter: drop-shadow(0 6px 10px rgba(181, 93, 117, 0.25));
+      margin-bottom: 6px;
+    }
+
+    .icon-label {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #828c51;
+      font-weight: 600;
+    }
+
+    .chose-one {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.8rem;
+      color: #828c51;
+    }
+
+    /* ================= 4. الصفحات الفرعية ================= */
+    .sub-screen {
+      min-height: 100vh;
+      background: var(--pink-bg);
+      padding: 35px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .back-link {
+      margin-top: 26px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: #5b2333;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 400px;
+      width: 100%;
+      margin-top: 16px;
+    }
+    .gallery-grid img {
+      width: 100%; height: 170px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    .cute-list {
+      max-width: 410px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .cute-pill {
+      background: #fff6f8;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 2px dashed #e29ab0;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #5a1c2b;
+    }
+
+    .gingham-card {
+      width: min(350px, 92vw);
+      padding: 28px 20px;
+      border-radius: 16px;
+      background-color: #c98695;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,.35) 50%, transparent 50%),
+        linear-gradient(rgba(255,255,255,.35) 50%, transparent 50%);
+      background-size: 26px 26px;
+      box-shadow: 0 14px 28px rgba(74, 14, 23, 0.2);
+      position: relative;
+      color: #2b0910;
+      direction: ltr;
+    }
+
+    .vinyl-disc {
+      width: 125px; height: 125px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #e598ab 0 18%, #181818 19% 100%);
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .vinyl-disc.spinning { animation: spinVinyl 4s linear infinite; }
+    .vinyl-disc::after {
+      content: ""; width: 14px; height: 14px;
+      background: #fff; border-radius: 50%;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .song-name-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: rgba(255,255,255,0.65);
+      display: inline-block;
+      padding: 2px 14px;
+      border-radius: 12px;
+    }
+
+    .vinyl-btns {
+      display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 10px;
+    }
+    .play-circle {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: #1c1c1c;
+      color: #fff;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .heart-gift-img {
+      width: min(320px, 85vw);
+      height: 360px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 6px solid #fff;
+      box-shadow: 0 12px 26px rgba(74, 14, 23, 0.22);
+      margin-top: 14px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. واجهة الدخول بالظرف -->
+  <section id="screen-envelope">
+    <div class="top-emoji">🥺❤️</div>
+    <h1 class="email-title">you got email !</h1>
+
+    <div class="envelope-box" onclick="openEnvelope()">
+      <div class="wax-seal">❤</div>
+    </div>
+
+    <div class="open-cta" onclick="openEnvelope()">
+      <span>CLICK</span>
+      <span>to</span>
+      <span>OPEN</span>
+    </div>
+  </section>
+
+  <!-- 2. المشهد الرئيسي -->
+  <section id="screen-main" class="hidden">
+    <div class="hero-photo-wrap">
+      <!-- بدّل main-photo.jpg بصورتك الرئيسية -->
+      <img class="hero-photo" src="main-photo.jpg" alt="Main Photo">
+      <div class="hero-overlay-text">Joyeux<br>Anniversaire</div>
+    </div>
+
+    <!-- مشغل الأغنية الأولى مع مربعات LOVE المتحركة -->
+    <div class="first-player-section">
+      <div class="love-tiles">
+        <div class="tile">L</div>
+        <div class="tile">O</div>
+        <div class="tile">V</div>
+        <div class="tile">E</div>
+      </div>
+
+      <!-- بدّل cover-photo.jpg بصورة المشغل الصغيرة -->
+      <img class="mini-cover" src="cover-photo.jpg" alt="Cover">
+
+      <div class="player-controls-box">
+        <div class="progress-bar"><div class="progress-fill" id="prog1"></div></div>
+        <div class="time-row"><span>01:10</span><span>04:10</span></div>
+        <div class="ctrl-btns">
+          <button class="ctrl-btn">↻</button>
+          <button class="ctrl-btn">⏮</button>
+          <button class="ctrl-btn" id="playBtn1" onclick="toggleAudio('audio1', 'playBtn1')">▶</button>
+          <button class="ctrl-btn">⏭</button>
+          <button class="ctrl-btn">🔀</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- بطاقة الرسالة المزهرة -->
+    <div class="letter-card">
+      <div class="letter-header">for little princess</div>
+      <p class="letter-body">إلى سيرين صغيرتي وحبيبتي وأجمل صدفة في حياتي ❤️
+
+عيد ميلاد سعيد يا أجمل ما سكن قلبي يا من جعلت لأيامي معنى أجمل ولحياتي لونا مختلفا في هذا اليوم المميز لا أتمنى لك فقط عاما سعيدا بل أتمنى أن تبقى الابتسامة مرسومة على وجهك طوال العمر وأن تتحقق كل أحلامك يا أميرتي
+
+سيرين لو كان بإمكاني أن أهديك شيئا يليق بك لأهديتك عالما كاملا من السعادة لأنك تستحقين كل الأشياء الجميلة وجودك في حياتي نعمة أحمد الله عليها وكل يوم معك يجعلني أكتشف أن قلبي اختارك دون تردد
+
+أريدك أن تعرفي أنك غالية جدا عندي وأن مكانتك لا تشبه مكانة أي شخص آخر أتمنى أن أكون دائما سببا في ابتسامتك وأن نصنع معا ذكريات جميلة لا ينساها الزمن
+
+كل عام وأنت حبيبتي وكل عام وأنت أقرب الناس إلى قلبي وكل عام وأنت سيرين التي أحبها بكل صدق أحبك يا صغيرتي وعيد ميلاد سعيد يا أجمل أعيادي ❤️🎂</p>
+    </div>
+
+    <button class="next-menu-btn" onclick="showScreen('screen-menu')">متابعة ✨</button>
+  </section>
+
+  <!-- 3. شاشة الإيقونات الخمس -->
+  <section id="screen-menu" class="hidden">
+    <div class="top-emoji">🥺❤️</div>
+    <div class="menu-grid">
+      <div class="menu-item full-row" onclick="showScreen('sub-pics')">
+        <div class="icon-badge">🐰🎀</div>
+        <div class="icon-label">fav pics</div>
+      </div>
+
+      <div class="menu-item" onclick="showScreen('sub-cute')">
+        <div class="icon-badge">🎀</div>
+        <div class="icon-label">why u are cute !</div>
+      </div>
+
+      <div class="menu-item" onclick="showScreen('sub-message')">
+        <div class="icon-badge">🐇</div>
+        <div class="icon-label">message</div>
+      </div>
+
+      <div class="menu-item" onclick="showScreen('sub-song')">
+        <div class="icon-badge">🐱</div>
+        <div class="icon-label">song</div>
+      </div>
+
+      <div class="menu-item" onclick="showScreen('sub-love')">
+        <div class="icon-badge">🌷</div>
+        <div class="icon-label">things u love</div>
+      </div>
+    </div>
+    <div class="chose-one">chose one</div>
+  </section>
+
+  <!-- القسم 1: fav pics -->
+  <section id="sub-pics" class="sub-screen hidden">
+    <h2 class="icon-label" style="font-size:1.8rem;">fav pics 🐰</h2>
+    <div class="gallery-grid">
+      <!-- ضع صورك هنا -->
+      <img src="pic1.jpg" alt="Pic 1">
+      <img src="pic2.jpg" alt="Pic 2">
+      <img src="pic3.jpg" alt="Pic 3">
+      <img src="pic4.jpg" alt="Pic 4">
+    </div>
+    <button class="back-link" onclick="showScreen('screen-menu')">back</button>
+  </section>
+
+  <!-- القسم 2: why u are cute -->
+  <section id="sub-cute" class="sub-screen hidden">
+    <h2 class="icon-label" style="font-size:1.8rem;">why u are cute ! 🎀</h2>
+    <div class="cute-list">
+      <div class="cute-pill">سيرين يا صغيرتي نحب فيك كل تفصيلة مهما كانت صغيرة</div>
+      <div class="cute-pill">نحب ضحكتك لي تردلي روحي</div>
+      <div class="cute-pill">نحب خجلك لي يخليني نتأمل فيك وننسى واش كنت حاب نقول</div>
+      <div class="cute-pill">نحب عينيك لي كل مرة نشوفهم نحس روحي نشوف أجمل حاجة في الدنيا</div>
+      <div class="cute-pill">نحب صوتك ودلالك وعفويتك</div>
+      <div class="cute-pill">وحتى حركاتك لي يمكن نتي ما تنتبهيش ليهم بصح أنا نحفظهم ونحبهم كامل</div>
+      <div class="cute-pill">تعرفي علاش نتي كيوت لهاذ الدرجة؟ لأنك ببساطة نتي سيرين والبنت لي قلبي يشوف فيها جمال ما يقدر حتى كلام يوصفو ❤️</div>
+    </div>
+    <button class="back-link" onclick="showScreen('screen-menu')">back</button>
+  </section>
+
+  <!-- القسم 3: message (رسالة الأرنب) -->
+  <section id="sub-message" class="sub-screen hidden">
+    <div class="letter-card" style="margin:0 auto;">
+      <div class="letter-header">for you 🐇</div>
+      <p class="letter-body">اكتب هنا رسالتك الثانية لسيرين...</p>
+    </div>
+    <button class="back-link" onclick="showScreen('screen-menu')">back</button>
+  </section>
+
+  <!-- القسم 4: song (القطة + أسطوانة الفينيل) -->
+  <section id="sub-song" class="sub-screen hidden">
+    <div class="top-emoji">🥺❤️</div>
+    <div class="gingham-card">
+      <div class="vinyl-disc" id="vinylDisc"></div>
+      <!-- بدّل اسم الأغنية هنا -->
+      <div class="song-name-title">Your Song Name</div>
+      <div class="progress-bar" style="background:rgba(0,0,0,0.2);"><div class="progress-fill" style="background:#1c1c1c;"></div></div>
+      <div class="vinyl-btns">
+        <button class="ctrl-btn" style="color:#1c1c1c;">⏮</button>
+        <button class="play-circle" id="playBtn2" onclick="toggleVinyl()">▶</button>
+        <button class="ctrl-btn" style="color:#1c1c1c;">⏭</button>
+      </div>
+    </div>
+    <button class="back-link" onclick="showScreen('screen-menu')">back</button>
+  </section>
+
+  <!-- القسم 5: things u love (الوردة) -->
+  <section id="sub-love" class="sub-screen hidden">
+    <h2 class="icon-label" style="font-size:1.8rem;">things u love 🌷</h2>
+    <!-- بدّل heart-photo.jpg بصورتك وأنت تهديها قلباً -->
+    <img class="heart-gift-img" src="heart-photo.jpg" alt="Heart for you">
+    <button class="back-link" onclick="showScreen('screen-menu')">back</button>
+  </section>
+
+  <!-- ملفات الصوت (ضع song1.mp3 و song2.mp3 في نفس المجلد) -->
+  <audio id="audio1" src="song1.mp3" loop></audio>
+  <audio id="audio2" src="song2.mp3" loop></audio>
+
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function openEnvelope() {
+      showScreen('screen-main');
+      const a1 = document.getElementById('audio1');
+      a1.play().then(() => {
+        document.getElementById('playBtn1').textContent = '⏸';
+      }).catch(() => {});
+    }
+
+    function toggleAudio(audioId, btnId) {
+      const audio = document.getElementById(audioId);
+      const btn = document.getElementById(btnId);
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = '⏸';
+      } else {
+        audio.pause();
+        btn.textContent = '▶';
+      }
+    }
+
+    function toggleVinyl() {
+      const audio = document.getElementById('audio2');
+      const btn = document.getElementById('playBtn2');
+      const disc = document.getElementById('vinylDisc');
+      document.getElementById('audio1').pause();
+      document.getElementById('playBtn1').textContent = '▶';
+
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = '⏸';
+        disc.classList.add('spinning');
+      } else {
+        audio.pause();
+        btn.textContent = '▶';
+        disc.classList.remove('spinning');
+      }
+    }
+  </script>
+</body>
+</html>
